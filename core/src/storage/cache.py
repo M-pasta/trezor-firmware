@@ -45,28 +45,26 @@ def get_sessionless_cache() -> SessionlessCache:
     return _SESSIONLESS_CACHE
 
 
-def encrypt_seeds() -> None:
+def encrypt_cache() -> None:
     """
-    Encrypts seeds in all the cached sessions and the sessionless cache.
+    Encrypts all the cached sessions and the sessionless cache.
     """
-    from storage.seed_encryption import encrypt_session_seeds
 
-    log.debug("encrypt_seeds", "Encrypting session seeds")
-    for session in cache_codec._SESSIONS:
-        encrypt_session_seeds(session)
-    encrypt_session_seeds(get_sessionless_cache())
+    log.debug(__name__, "Encrypting session cache")
+    for session in _PROTOCOL_CACHE._SESSIONS:
+        session.encrypt()
+    _SESSIONLESS_CACHE.encrypt()
 
 
-def decrypt_seeds() -> None:
+def decrypt_cache() -> None:
     """
-    Decrypts seeds in all the cached sessions and the sessionless cache.
+    Decrypts all the cached sessions and the sessionless cache.
     """
-    from storage.seed_encryption import decrypt_session_seeds
 
-    log.debug("decrypt_seeds", "Decrypting session seeds")
-    for session in cache_codec._SESSIONS:
-        decrypt_session_seeds(session)
-    decrypt_session_seeds(get_sessionless_cache())
+    log.debug(__name__, "Decrypting session cache")
+    for session in _PROTOCOL_CACHE._SESSIONS:
+        session.decrypt()
+    _SESSIONLESS_CACHE.decrypt()
 
 
 # === Homescreen storage ===

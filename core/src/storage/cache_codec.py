@@ -2,7 +2,7 @@ import builtins
 from micropython import const
 from typing import TYPE_CHECKING
 
-from storage.cache_common import DataCache
+from storage.cache_common import EncryptableDataCache
 from trezor import utils
 
 if TYPE_CHECKING:
@@ -15,7 +15,7 @@ _MAX_SESSIONS_COUNT = const(10)
 SESSION_ID_LENGTH = const(32)
 
 
-class SessionCache(DataCache):
+class SessionCache(EncryptableDataCache):
     """
     A cache for storing values that depend on seed derivation
     or are specific to a `protocol_v1` session.
